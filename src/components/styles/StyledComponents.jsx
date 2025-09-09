@@ -1,4 +1,4 @@
-import { styled } from '@mui/material';
+import { Paper, styled } from '@mui/material';
 
 export const AuthBackground = styled('div')({
     backgroundImage: 'linear-gradient(rgba(200,200,200,0.5),rgba(25,118,210))'
@@ -15,4 +15,3 @@ export const VisuallyHiddenInput = styled('input')({
     whiteSpace: 'nowrap',
     width: 1
 });
-
