@@ -1,46 +1,28 @@
-import { Box, Grid } from '@mui/material';
+import { Grid } from '@mui/material';
 import Title from '../shared/Title';
 import Header from './Header';
+import ChatList from '../specific/ChatList';
+import { sampleChats } from '../constants/sampleData';
+import { useParams } from 'react-router-dom';
 
 const AppLayout = () => (WrappedComponent) => {
     return (props) => {
+        const params = useParams();
+        const chatId = params.chatId;
+
+        const handleDeleteChat = (e, _id, groupChat) => {
+            e.preventDefault();
+            console.log('Delete chat', _id, groupChat);
+        }
+
         return (
             <>
                 <Title />
                 <Header />
-{/* 
-                <Box
-                    display='flex'
-                    height={'calc(100vh - 4rem)'}
-                >
-                    <Box
-                        display='flex'
-                        flex='1' 
-                        height='100%'
-                    >
-                        First
-                    </Box>
 
-                    <Box
-                        display='flex'
-                        flex='1'
-                        height='100%'
-                        bgcolor='primary.main'
-                    >
-                        <WrappedComponent {...props} />
-                    </Box>
-                    <Box
-                        display='flex'
-                        flex='1'
-                        height='100%'
-                    >
-                        Third
-                    </Box>
-                </Box> */}
-
-                <Grid container height={'calc(100vh - 4rem)'} bgcolor='primary.main'>
-                    <Grid size={{ sm: 4, md: 3}} sx={{ display: {xs: 'none', sm: 'block'} }} height='100%' bgcolor='secondary.main'>
-                        First
+                <Grid container height={'calc(100vh - 4rem)'}>
+                    <Grid size={{ sm: 4, md: 3}} sx={{ display: {xs: 'none', sm: 'block'} }} height='100%'>
+                        <ChatList chats={sampleChats} chatId={chatId} handleDeleteChat={handleDeleteChat}/>
                     </Grid>
                     <Grid size={{ xs:12, sm:8, md:5, lg:6}} height='100%' bgcolor='info.main'>
                         <WrappedComponent {...props} />

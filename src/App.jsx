@@ -35,7 +35,7 @@ const App = () => {
               }
             />
 
-            <Route path='/chat' element={<Chat />} />
+            <Route path='/chat/:chatId' element={<Chat />} />
             <Route path='/groups' element={<Groups />} />
             <Route path='*' element={<NotFound />} />
           </Routes>

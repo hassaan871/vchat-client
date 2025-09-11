@@ -1,4 +1,5 @@
-import { Paper, styled } from '@mui/material';
+import { styled } from '@mui/material';
+import { Link as LinkComponent } from 'react-router-dom';
 
 export const AuthBackground = styled('div')({
     backgroundImage: 'linear-gradient(rgba(200,200,200,0.5),rgba(25,118,210))'
@@ -14,4 +15,11 @@ export const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     whiteSpace: 'nowrap',
     width: 1
+});
+
+export const StyledLink = styled(LinkComponent)({
+    textDecoration: 'none',
+    color: 'black',
+    padding: '1rem',
+    '&:hover': { backgroundColor: '#f0f0f0'}
 });
